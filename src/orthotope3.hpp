@@ -200,9 +200,9 @@ namespace ParticleSimulator{
             T dx = (x0 > x1) ? x0 : x1;
             T dy = (y0 > y1) ? y0 : y1;
             T dz = (z0 > z1) ? z0 : z1;
-            dx = (x0*x1 < 0) ? dx : T(0);
-            dy = (y0*y1 < 0) ? dy : T(0);
-            dz = (z0*z1 < 0) ? dz : T(0);
+            dx = (dx > T(0)) ? dx : T(0);
+            dy = (dy > T(0)) ? dy : T(0);
+            dz = (dz > T(0)) ? dz : T(0);
             return dx*dx + dy*dy + dz*dz;
         }
         const T getDistanceMinSq(const Orthotope3 & ort) const {
@@ -212,9 +212,18 @@ namespace ParticleSimulator{
         const T getDistanceMinSQ(const Vector3<T> & vec) const {
             const Vector3<T> b_high = this->high_;
             const Vector3<T> b_low = this->low_;
-            T dx = (vec.x > b_high.x) ? (vec.x - b_high.x) : ( (vec.x < b_low.x) ? (b_low.x - vec.x) : T(0) );
-            T dy = (vec.y > b_high.y) ? (vec.y - b_high.y) : ( (vec.y < b_low.y) ? (b_low.y - vec.y) : T(0) );
-            T dz = (vec.z > b_high.z) ? (vec.z - b_high.z) : ( (vec.z < b_low.z) ? (b_low.z - vec.z) : T(0) );
+            const T x0 = vec.x - b_high.x;
+            const T x1 = b_low.x - vec.x;
+            const T y0 = vec.y - b_high.y;
+            const T y1 = b_low.y - vec.y;
+            const T z0 = vec.z - b_high.z;
+            const T z1 = b_low.z - vec.z;
+            T dx = (x0 > x1) ? x0 : x1;
+            T dy = (y0 > y1) ? y0 : y1;
+            T dz = (z0 > z1) ? z0 : z1;
+            dx = (dx > T(0)) ? dx : T(0);
+            dy = (dy > T(0)) ? dy : T(0);
+            dz = (dz > T(0)) ? dz : T(0);
             return dx*dx + dy*dy + dz*dz;
         }
 
