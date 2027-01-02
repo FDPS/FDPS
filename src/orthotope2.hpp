@@ -209,8 +209,8 @@ namespace ParticleSimulator{
             T y1 = ort.low_.y - high_.y;
             T dx = (x0 > x1) ? x0 : x1;
             T dy = (y0 > y1) ? y0 : y1;
-            dx = (x0*x1 < 0) ? dx : T(0);
-            dy = (y0*y1 < 0) ? dy : T(0);
+            dx = (dx > T(0)) ? dx : T(0);
+            dy = (dy > T(0)) ? dy : T(0);
             return dx*dx + dy*dy;
         }
 
@@ -219,8 +219,14 @@ namespace ParticleSimulator{
         }
 
         const T getDistanceMinSQ(const Vector2<T> & vec) const {
-            T dx = (vec.x > high_.x) ? (vec.x - high_.x) : ( (vec.x < low_.x) ? (low_.x - vec.x) : T(0) );
-            T dy = (vec.y > high_.y) ? (vec.y - high_.y) : ( (vec.y < low_.y) ? (low_.y - vec.y) : T(0) );
+            const T x0 = vec.x - high_.x;
+            const T x1 = low_.x - vec.x;
+            const T y0 = vec.y - high_.y;
+            const T y1 = low_.y - vec.y;
+            T dx = (x0 > x1) ? x0 : x1;
+            T dy = (y0 > y1) ? y0 : y1;
+            dx = (dx > T(0)) ? dx : T(0);
+            dy = (dy > T(0)) ? dy : T(0);
             return dx*dx + dy*dy;
         }
 

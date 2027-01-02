@@ -431,10 +431,12 @@ PS_INLINE F64 GetDistanceMin1D<1>(const F64 a, const F64 b, const F64 len) {
 //////////////////
 // between lines
 PS_INLINE F64 GetDistanceMin1DImpl(const F64 al, const F64 ah, const F64 bl, const F64 bh) {
+    // For valid intervals (al <= ah, bl <= bh), dx0 + dx1 <= 0, so at most one
+    // endpoint gap is positive and max(0, max(dx0, dx1)) matches the 1D distance.
     const auto dx0 = al - bh;
     const auto dx1 = bl - ah;
-    const auto dx = (dx0 * dx1 >= 0.0) ? 0.0 : ((dx0 > 0.0) ? dx0 : dx1);
-    return dx;
+    const auto dx = (dx0 > dx1) ? dx0 : dx1;
+    return (dx > 0.0) ? dx : 0.0;
 }
 
 PS_INLINE F64 GetDistanceMin1DPeriImpl(const F64 al, const F64 ah, const F64 bl, const F64 bh, const F64 len) {
@@ -465,8 +467,8 @@ PS_INLINE F64 GetDistanceMin1D<1>(const F64 al, const F64 ah, const F64 bl, cons
 PS_INLINE F64 GetDistanceMin1DImpl(const F64 al, const F64 ah, const F64 b) {
     const auto dx0 = b - ah;
     const auto dx1 = al - b;
-    const auto dx = (dx0 * dx1 >= 0.0) ? 0.0 : ((dx0 > 0.0) ? dx0 : dx1);
-    return dx;
+    const auto dx = (dx0 > dx1) ? dx0 : dx1;
+    return (dx > 0.0) ? dx : 0.0;
 }
 
 PS_INLINE F64 GetDistanceMin1DPeriImpl(const F64 al, const F64 ah, const F64 b, const F64 len) {
